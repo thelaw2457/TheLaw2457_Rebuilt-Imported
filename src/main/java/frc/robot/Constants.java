@@ -21,10 +21,10 @@ import swervelib.math.Matter;
 public final class Constants
 {
 
-  public static final double ROBOT_MASS = (148 - 20.3) * 0.453592; // 32lbs * kg per pound
-  public static final Matter CHASSIS    = new Matter(new Translation3d(0, 0, Units.inchesToMeters(8)), ROBOT_MASS);
+  public static final double ROBOT_MASS = (113.4 - 20.3) * 0.453592; // 32lbs * kg per pound
+  public static final Matter CHASSIS    = new Matter(new Translation3d(26, 29, Units.inchesToMeters(8)), ROBOT_MASS);
   public static final double LOOP_TIME  = 0.13; //s, 20ms + 110ms sprk max velocity lag
-  public static final double MAX_SPEED  = Units.feetToMeters(12);
+  public static final double MAX_SPEED  = Units.feetToMeters(15);
   // Maximum speed of the robot in meters per second, used to limit acceleration.
 
 //  public static final class AutonConstants
@@ -51,11 +51,77 @@ public final class Constants
     public static final double TURN_CONSTANT    = 6;
   }
 
-    public static final class ShooterConstants
+    public static final class ShooterConstants //top
   {
-    public static final double SHOOTSPIT_KP = 0.6;
-    public static final double SHOOTSPIT_KI = 0.4;
-    public static final double SHOOTSPIT_KD = 0.2;
+    public static final double SHOOTSPIT_KS = 0.4; //get motor moving
+    public static final double SHOOTSPIT_KV = 5.3015; //velocity gain
+    public static final double SHOOTSPIT_KA = 0.00012; // acceleration
+    public static final double SHOOTSPIT_FAR = .9;
+
+    public static final double SHOOTSPIT_MID = .79;
+    public static final double SHOOTSPIT_TRENCH = .67;
+    public static final double SHOOTSPIT_FIELD = 1;
+     public static final double SHOOTSPIT_AUTO = 1;
+      public static final double SHOOTSPIT_HUB = .5;
+           public static final double SHOOTSPIT_DEPOT = .80;
+
   }
+
+   public static final class Shooter2Constants //bottom
+  {
+    public static final double SHOOTSPIT_KS = 0.4; //get motor moving
+    public static final double SHOOTSPIT_KV = 5.3015; //velocity gain
+    public static final double SHOOTSPIT_KA = 0.00012; // acceleration
+    public static final double SHOOTSPIT_FAR = -.95;
+    public static final double SHOOTSPIT_TRENCH = -.57;
+    public static final double SHOOTSPIT_MID = -.69;
+     public static final double SHOOTSPIT_HUB = -.8;
+       public static final double SHOOTSPIT_DEPOT = -.70;
+
+
+  }
+
+
+  public static final class IntakeConstants {
+    public static final double INTAKE_SLURP = .8;
+    
+    
+    
+  }
+
+  public static final class KickerConstants {
+
+    public static final double KICKERKICK = .8;
+
+  }
+
+  public static final class PivotConstants {
+
+    public static final double PIVOT_KP = 2;
+    public static final double PIVOT_KI = 0.0;
+    public static final double PIVOT_KD = 0.0;
+    public static final double PIVOT_STARTING_POS = 0.69;
+    public static final double PIVOT_INTAKE_POS = 0.413;
+
+  }
+
+  public static final class ClimbConstants {
+
+    public static final double CLIMB_UP = -0.4;
+    public static final double CLIMB_DOWN = 0.4;
+     public static final double CLIMB_POS = 0.4;
+
+}
+
+public static final class AgitatorConstants{
+
+  public static final double AGITATOR_SPIN = .5;
+}
+
+
+public static final class Agitator2Constants{
+
+  public static final double AGITATOR_SPIN = .5;
+}
 
 }

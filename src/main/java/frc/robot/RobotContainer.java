@@ -22,11 +22,30 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.AgitatorSpin;
+import frc.robot.commands.ClimbDown;
+import frc.robot.commands.ClimbLift;
+import frc.robot.commands.ClimbStart;
+import frc.robot.commands.IntakeSlurp;
+import frc.robot.commands.KickerKick;
+import frc.robot.commands.PivotPos;
+//import frc.robot.commands.PivotPosition;
+import frc.robot.commands.ShooterSpit;
+import frc.robot.commands.ShooterSpit2;
 import frc.robot.commands.swervedrive.driveAimatTarget;
+import frc.robot.subsystems.AgitatorSubsystem;
+import frc.robot.subsystems.ClimbSubsystem;
+import frc.robot.subsystems.IntakePivotSubsystem;
+import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.KickerSubsystem;
+import frc.robot.subsystems.ShooterSubsystem;
+import frc.robot.subsystems.ShooterSubsystem2;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import java.io.File;
 import swervelib.SwerveInputStream;
@@ -41,9 +60,24 @@ public class RobotContainer
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   final         CommandXboxController driverXbox = new CommandXboxController(0);
+  final CommandXboxController secondXbox = new CommandXboxController(1);
   // The robot's subsystems and commands are defined here...
   final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve/neo"));
+
+  final IntakeSubsystem m_intake = new IntakeSubsystem();
+
+  final IntakePivotSubsystem m_pivot = new IntakePivotSubsystem();
+
+  final ShooterSubsystem m_shooter = new ShooterSubsystem();
+  final ShooterSubsystem2 m_shooter2 = new ShooterSubsystem2();
+
+  final KickerSubsystem m_kicker = new KickerSubsystem();
+
+  final ClimbSubsystem m_climb = new ClimbSubsystem();
+
+  final AgitatorSubsystem m_agitator = new AgitatorSubsystem();
+
 
   private final SendableChooser<Command> autoChooser;
 
@@ -109,6 +143,7 @@ public class RobotContainer
     // Configure the trigger bindings
     configureBindings();
     configureButtonBindings();
+    configureNamedAutoCommands();
     DriverStation.silenceJoystickConnectionWarning(true);
     
     autoChooser = AutoBuilder.buildAutoChooser();
@@ -124,7 +159,19 @@ public class RobotContainer
    * {@link CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller PS4}
    * controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight joysticks}.
    */
-  private void configureBindings()
+
+  private void configureNamedAutoCommands() {
+
+    NamedCommands.registerCommand("Shooter Start", new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_MID));
+    NamedCommands.registerCommand("Kicker Start", new InstantCommand(() -> m_kicker.set(Constants.KickerConstants.KICKERKICK)).andThen(new WaitCommand(4)).andThen(new InstantCommand(() -> m_kicker.set(0))));
+    NamedCommands.registerCommand("Hub Start", new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_TRENCH));
+    NamedCommands.registerCommand("Bump Shot Top", new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_MID));
+    NamedCommands.registerCommand("Bump Shot Bottom", new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_MID));
+    NamedCommands.registerCommand("Kicker No Wait", new KickerKick(m_kicker, Constants.KickerConstants.KICKERKICK));
+    NamedCommands.registerCommand("Far Shooter", new InstantCommand(() -> m_shooter.setVelocity(Constants.ShooterConstants.SHOOTSPIT_FAR)).alongWith(new InstantCommand(() -> m_shooter2.setVelocity(Constants.ShooterConstants.SHOOTSPIT_FAR))));
+  }
+
+  private void configureBindings() 
   {
     Command driveFieldOrientedDirectAngle      = drivebase.driveFieldOriented(driveDirectAngle);
     Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
@@ -145,8 +192,8 @@ public class RobotContainer
         double ySpeed = driverXbox.getLeftX() *
                 drivebase.getSwerveDrive().getMaximumChassisVelocity();
 
-        double omega = -driverXbox.getRightX() *
-                drivebase.getSwerveDrive().getMaximumChassisAngularVelocity() * 0.6;
+        double omega = driverXbox.getRightX() *
+                drivebase.getSwerveDrive().getMaximumChassisAngularVelocity() * 0.8;
 
         drivebase.getSwerveDrive().driveFieldOriented(
             ChassisSpeeds.fromFieldRelativeSpeeds(
@@ -228,6 +275,39 @@ public class RobotContainer
     // ));
 
     driverXbox.y().whileTrue(new driveAimatTarget(drivebase, ()->MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND), ()->MathUtil.applyDeadband(driverXbox.getLeftX(), OperatorConstants.DEADBAND)));
+
+    secondXbox.b().whileTrue(new IntakeSlurp(m_intake, Constants.IntakeConstants.INTAKE_SLURP));
+    secondXbox.leftBumper().onTrue(new PivotPos(m_pivot, Constants.PivotConstants.PIVOT_STARTING_POS));
+    secondXbox.rightBumper().onTrue(new PivotPos(m_pivot, Constants.PivotConstants.PIVOT_INTAKE_POS));
+
+    driverXbox.rightTrigger().whileTrue(new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_FAR));
+    driverXbox.rightTrigger().whileTrue(new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_FAR));                                                         
+    driverXbox.leftBumper().whileTrue(new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_MID));
+    driverXbox.leftBumper().whileTrue(new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_MID));
+      driverXbox.rightBumper().whileTrue(new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_HUB));
+    driverXbox.rightBumper().whileTrue(new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_HUB));
+    driverXbox.leftTrigger().whileTrue(new ShooterSpit(m_shooter, Constants.ShooterConstants.SHOOTSPIT_DEPOT));
+    driverXbox.leftTrigger().whileTrue(new ShooterSpit2(m_shooter2, Constants.Shooter2Constants.SHOOTSPIT_DEPOT)); 
+
+   
+
+    secondXbox.a().whileTrue(new ClimbStart(m_climb, Constants.ClimbConstants.CLIMB_POS));
+    secondXbox.x().whileTrue(new ClimbLift(m_climb, Constants.ClimbConstants.CLIMB_UP));
+    secondXbox.y().whileTrue(new ClimbDown(m_climb, Constants.ClimbConstants.CLIMB_DOWN));
+
+    driverXbox.start().whileTrue(new KickerKick(m_kicker, Constants.KickerConstants.KICKERKICK));
+    driverXbox.start().whileTrue(new AgitatorSpin(m_agitator, Constants.AgitatorConstants.AGITATOR_SPIN));
+  
+
+    // driverXbox.start().onTrue(new PivotPos(m_pivot, 0.2)); //TODO: replace with constants
+    // driverXbox.back().onTrue(new PivotPos(m_pivot, 0)); //TODO: replace with constants
+
+    ChassisSpeeds speeds = drivebase.getSwerveDrive().getRobotVelocity();
+    double vx = speeds.vxMetersPerSecond;
+    double vy = speeds.vyMetersPerSecond;
+    double omega = speeds.omegaRadiansPerSecond;
+    double speed = Math.hypot(vx, vy);
+    SmartDashboard.putNumber("Robot Speed", speed);
 
 
   }

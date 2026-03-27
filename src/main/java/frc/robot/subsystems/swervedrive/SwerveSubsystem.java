@@ -107,12 +107,12 @@ public class SwerveSubsystem extends SubsystemBase
 
     gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
 
-    NetworkTable limeLightTable = NetworkTableInstance.getDefault().getTable("limelight-thelaw");
+    NetworkTable limeLightTable = NetworkTableInstance.getDefault().getTable("limelight-shooter");
     v_limeLightX = limeLightTable.getEntry("tx");
     v_limeLightValidTarget = limeLightTable.getEntry("tv");
     v_limeLightTargetID = limeLightTable.getEntry("priorityid");
 
-    boolean blueAlliance = false;
+    boolean blueAlliance = true;
     Pose2d startingPose = blueAlliance ? new Pose2d(new Translation2d(Meter.of(1),
                                                                       Meter.of(4)),
                                                     Rotation2d.fromDegrees(0))
@@ -130,6 +130,7 @@ public class SwerveSubsystem extends SubsystemBase
     {
       throw new RuntimeException(e);
     }
+    
     swerveDrive.setHeadingCorrection(false); // Heading correction should only be used while controlling the robot via angle.
     swerveDrive.setCosineCompensator(false);//!SwerveDriveTelemetry.isSimulation); // Disables cosine compensation for simulations since it causes discrepancies not seen in real life.
     swerveDrive.setAngularVelocityCompensation(true,
@@ -168,25 +169,29 @@ public class SwerveSubsystem extends SubsystemBase
   /**
    * Setup the photon vision class.
    */
-  public void setupPhotonVision()
+   public void setupPhotonVision()
   {
     vision = new Vision(swerveDrive::getPose, swerveDrive.field);
   }
 
   public void updateVisionOdometry() {
     // Get the pose estimate from the Limelight (assuming "limelight" is the pipeline name)
-    LimelightHelpers.PoseEstimate limelightMeasurement = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-thelaw");
+    LimelightHelpers.PoseEstimate limelightMeasurement = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter");
 
-    // Check if the measurement is valid (e.g., has enough tags)
-    if (limelightMeasurement.tagCount >= 1) {
-        // Add the vision measurement to the SwerveDrive pose estimator
-        // Provide the estimated pose, timestamp, and a vector of standard deviations for the measurement
-        swerveDrive.addVisionMeasurement(
-            limelightMeasurement.pose,
-            limelightMeasurement.timestampSeconds,
-            VecBuilder.fill(0.7, 0.7, 9999999) // Adjust std dev values as needed
-        );
-    }
+    //Check if the measurement is valid (e.g., has enough tags)
+   if (limelightMeasurement.tagCount >= 1) {
+    Pose2d visionPose = limelightMeasurement.pose;
+    Pose2d odomPose = getPose();
+
+    double alpha = 0.5; // 0 = odometry only, 1 = vision only
+    Pose2d fusedPose = new Pose2d(
+        odomPose.getX()*(1-alpha) + visionPose.getX()*alpha,
+        odomPose.getY()*(1-alpha) + visionPose.getY()*alpha,
+        odomPose.getRotation().interpolate(visionPose.getRotation(), alpha)
+    );
+
+    resetOdometry(fusedPose);
+}
 }
 
 
@@ -199,8 +204,8 @@ public class SwerveSubsystem extends SubsystemBase
     
     SmartDashboard.putNumber("TV", v_limeLightValidTarget.getDouble(0));
 SmartDashboard.putNumber("TX", v_limeLightX.getDouble(0));
-SmartDashboard.putNumber("Tag Count", LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-thelaw").tagCount);
-SmartDashboard.putNumber("Target ID", LimelightHelpers.getFiducialID("limelight-thelaw"));
+SmartDashboard.putNumber("Tag Count", LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter").tagCount);
+SmartDashboard.putNumber("Target ID", LimelightHelpers.getFiducialID("limelight-shooter"));
 
 SmartDashboard.putNumber("NavX Yaw", gyro.getYaw());
 SmartDashboard.putBoolean("NavX Connected", gyro.isConnected());
@@ -210,6 +215,23 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
 
  SmartDashboard.putNumber("Swervelib Yaw",
         getSwerveDrive().getYaw().getDegrees());
+
+// Odometry pose
+    Pose2d pose = getPose();
+    SmartDashboard.putNumber("Odom X", pose.getX());
+    SmartDashboard.putNumber("Odom Y", pose.getY());
+    SmartDashboard.putNumber("Odom Heading", pose.getRotation().getDegrees());
+
+    // Robot velocities
+    ChassisSpeeds fieldVel = getFieldVelocity();
+    SmartDashboard.putNumber("FieldVel X", fieldVel.vxMetersPerSecond);
+    SmartDashboard.putNumber("FieldVel Y", fieldVel.vyMetersPerSecond);
+    SmartDashboard.putNumber("FieldOmega", fieldVel.omegaRadiansPerSecond);
+
+    ChassisSpeeds robotVel = getRobotVelocity();
+    double speed = Math.hypot(robotVel.vxMetersPerSecond, robotVel.vyMetersPerSecond);
+    SmartDashboard.putNumber("Robot Speed (m/s)", speed);
+
   }
 
   @Override
@@ -232,11 +254,11 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
       final boolean enableFeedforward = true;
       // Configure AutoBuilder last
       AutoBuilder.configure(
-          this::getPose,
+          swerveDrive::getPose,
           // Robot pose supplier
-          this::resetOdometry,
+          swerveDrive::resetOdometry,
           // Method to reset odometry (will be called if your auto has a starting pose)
-          this::getRobotVelocity,
+          () -> swerveDrive.getRobotVelocity(),
           // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
           (speedsRobotRelative, moduleFeedForwards) -> {
             if (enableFeedforward)
@@ -251,12 +273,14 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
               swerveDrive.setChassisSpeeds(speedsRobotRelative);
             }
           },
+
+          //Pathplannerpid
           // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
           new PPHolonomicDriveController(
               // PPHolonomicController is the built in path following controller for holonomic drive trains
-              new PIDConstants(0.0, 0.0, 0.0),
+              new PIDConstants(1.0, 0.0, 0.0),
               // Translation PID constants
-              new PIDConstants(0.0, 0.0, 0.0)
+              new PIDConstants(1.0, 0.0, 0.0)
               // Rotation PID constants
           ),
           config,
@@ -633,7 +657,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
    */
   public void zeroGyro()
   {
-    gyro.zeroYaw();
+    swerveDrive.zeroGyro();
     System.out.println("ZeroGyro pressed");
   }
 
@@ -664,6 +688,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
     {
       zeroGyro();
     }
+
   }
 
   /**
@@ -684,7 +709,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
    */
   public Rotation2d getHeading()
   {
-     return Rotation2d.fromDegrees(gyro.getYaw());
+     return getSwerveDrive().getYaw();
   }
 
   /**
@@ -822,7 +847,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
         System.out.println("TRYING TO ROTATE WITH: " + -getVisionAngle()/75 * swerveDrive.getMaximumChassisAngularVelocity());
         swerveDrive.drive(new Translation2d(Math.pow(translationX.getAsDouble(), 3) * swerveDrive.getMaximumChassisVelocity(),
                                           Math.pow(translationY.getAsDouble(), 3) * swerveDrive.getMaximumChassisVelocity()),
-                                          -getVisionAngle()/75 * swerveDrive.getMaximumChassisAngularVelocity(),true,false);
+                                          -getVisionAngle()/75 * swerveDrive.getMaximumChassisAngularVelocity(),true,false); //change negative if go wrong way
       }
     });
   }

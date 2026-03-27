@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.TimedRobot;
@@ -46,6 +47,8 @@ public class Robot extends TimedRobot
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
 
+    CameraServer.startAutomaticCapture();
+
     // Create a timer to disable motor brake a few seconds after disable.  This will let the robot stop
     // immediately when disabled, but then also let it be pushed more 
     disabledTimer = new Timer();
@@ -73,7 +76,7 @@ public class Robot extends TimedRobot
     CommandScheduler.getInstance().run();
 
     double omegaRps = Units.degreesToRotations(m_robotContainer.drivebase.getTurnRate());
-    var llMeasurement = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-thelaw");
+    var llMeasurement = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter");
 
     if (llMeasurement != null && llMeasurement.tagCount > 0 && Math.abs(omegaRps) < 2.0); {
       m_robotContainer.drivebase.resetOdometry(llMeasurement.pose);

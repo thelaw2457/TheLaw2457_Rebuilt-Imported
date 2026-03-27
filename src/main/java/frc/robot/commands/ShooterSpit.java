@@ -17,11 +17,13 @@ public class ShooterSpit extends Command {
 
 private ShooterSubsystem SHOOTSPIT;
 private SimpleMotorFeedforward feedForward;
+private double targetRPM;
  
-  public ShooterSpit(ShooterSubsystem shootspit,double setpoint) {
+  public ShooterSpit(ShooterSubsystem shootspit,double velocity) {
 
     this.SHOOTSPIT = shootspit;
-    this.feedForward = new SimpleMotorFeedforward(0, 0, 0);
+    this.targetRPM = velocity;
+    this.feedForward = new SimpleMotorFeedforward(Constants.ShooterConstants.SHOOTSPIT_KS, Constants.ShooterConstants.SHOOTSPIT_KV, Constants.ShooterConstants.SHOOTSPIT_KA);
     addRequirements(SHOOTSPIT);
   }
 
@@ -32,7 +34,8 @@ private SimpleMotorFeedforward feedForward;
   
   @Override
   public void execute() {
-    feedForward.calculate(0);
+    SHOOTSPIT.setVelocityWithFeedforward(targetRPM, feedForward);
+
   }
 
   @Override

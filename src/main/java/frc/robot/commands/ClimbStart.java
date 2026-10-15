@@ -30,7 +30,7 @@ public class ClimbStart extends Command {
   @Override
   public void execute() {
 
-   if (CLIMB.getPosition() <= 4.05) { //TODO: replace with actual minimum
+   if (CLIMB.getPosition() <= 3.75) { //TODO: replace with actual minimum
         CLIMB.set(0);
    } else
         CLIMB.set(climbspeed);

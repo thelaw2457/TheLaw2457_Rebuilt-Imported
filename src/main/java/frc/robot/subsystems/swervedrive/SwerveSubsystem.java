@@ -6,8 +6,11 @@ package frc.robot.subsystems.swervedrive;
 
 import static edu.wpi.first.units.Units.Meter;
 
+import choreo.Choreo;
+
 import com.ctre.phoenix6.swerve.SwerveModule;
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.commands.FollowPathCommand;
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.commands.PathfindingCommand;
 import com.pathplanner.lib.config.PIDConstants;
@@ -47,6 +50,7 @@ import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import frc.robot.Constants;
 import frc.robot.LimelightHelpers;
+
 import frc.robot.subsystems.swervedrive.Vision.Cameras;
 import java.io.File;
 import java.io.IOException;
@@ -147,9 +151,11 @@ public class SwerveSubsystem extends SubsystemBase
       // Stop the odometry thread if we are using vision that way we can synchronize updates better.
       swerveDrive.stopOdometryThread();
     }
-    setupPathPlanner();
-    RobotModeTriggers.autonomous().onTrue(Commands.runOnce(this::zeroGyroWithAlliance));
+  setupPathPlanner();
+  RobotModeTriggers.autonomous().onTrue(Commands.runOnce(this::zeroGyroWithAlliance));
+  field2d.setRobotPose(startingPose);
   }
+ 
 
   /**
    * Construct the swerve drive.
@@ -174,7 +180,7 @@ public class SwerveSubsystem extends SubsystemBase
     vision = new Vision(swerveDrive::getPose, swerveDrive.field);
   }
 
-  public void updateVisionOdometry() {
+ /*  public void updateVisionOdometry() {
     // Get the pose estimate from the Limelight (assuming "limelight" is the pipeline name)
     LimelightHelpers.PoseEstimate limelightMeasurement = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter");
 
@@ -191,50 +197,76 @@ public class SwerveSubsystem extends SubsystemBase
     );
 
     resetOdometry(fusedPose);
-}
-}
-
-
-  @Override
-  public void periodic()
-  {
-    // When vision is enabled we must manually update odometry in SwerveDrive
-
-    updateVisionOdometry();
     
-    SmartDashboard.putNumber("TV", v_limeLightValidTarget.getDouble(0));
-SmartDashboard.putNumber("TX", v_limeLightX.getDouble(0));
-SmartDashboard.putNumber("Tag Count", LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter").tagCount);
-SmartDashboard.putNumber("Target ID", LimelightHelpers.getFiducialID("limelight-shooter"));
+}
+}
+*/
 
-SmartDashboard.putNumber("NavX Yaw", gyro.getYaw());
-SmartDashboard.putBoolean("NavX Connected", gyro.isConnected());
-SmartDashboard.putNumber("RIO Voltage", RobotController.getBatteryVoltage());
+ @Override
+public void periodic()
+{
+    swerveDrive.updateOdometry();
 
-SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
+    field2d.setRobotPose(getPose());
 
- SmartDashboard.putNumber("Swervelib Yaw",
-        getSwerveDrive().getYaw().getDegrees());
+    SmartDashboard.putData("Field", field2d);
 
-// Odometry pose
-    Pose2d pose = getPose();
-    SmartDashboard.putNumber("Odom X", pose.getX());
-    SmartDashboard.putNumber("Odom Y", pose.getY());
-    SmartDashboard.putNumber("Odom Heading", pose.getRotation().getDegrees());
 
-    // Robot velocities
-    ChassisSpeeds fieldVel = getFieldVelocity();
-    SmartDashboard.putNumber("FieldVel X", fieldVel.vxMetersPerSecond);
-    SmartDashboard.putNumber("FieldVel Y", fieldVel.vyMetersPerSecond);
-    SmartDashboard.putNumber("FieldOmega", fieldVel.omegaRadiansPerSecond);
-
-    ChassisSpeeds robotVel = getRobotVelocity();
-    double speed = Math.hypot(robotVel.vxMetersPerSecond, robotVel.vyMetersPerSecond);
-    SmartDashboard.putNumber("Robot Speed (m/s)", speed);
-
-  }
-
-  @Override
+    
+         // When vision is enabled we must manually update odometry in SwerveDrive
+     
+         //updateVisionOdometry();
+         
+         SmartDashboard.putNumber("TV", v_limeLightValidTarget.getDouble(0));
+     SmartDashboard.putNumber("TX", getVisionAngle());
+     SmartDashboard.putNumber("Tag Count", LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight-shooter").tagCount);
+     SmartDashboard.putNumber("Target ID", LimelightHelpers.getFiducialID("limelight-shooter"));
+     
+     SmartDashboard.putNumber("NavX Yaw", gyro.getYaw());
+     SmartDashboard.putBoolean("NavX Connected", gyro.isConnected());
+     SmartDashboard.putNumber("RIO Voltage", RobotController.getBatteryVoltage());
+     SmartDashboard.putNumber("Gyro X", gyro.getRawGyroX());
+     SmartDashboard.putNumber("Gyro Y", gyro.getRawGyroY());
+     
+     
+     
+     
+     
+     
+     SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
+     
+      SmartDashboard.putNumber("Swervelib Yaw",
+             getSwerveDrive().getYaw().getDegrees());
+     
+     // Odometry pose
+     
+        
+        SmartDashboard.putNumber("Odom X", getXPosition());
+     SmartDashboard.putNumber("Odom Y", getYPosition());
+     SmartDashboard.putNumber("Odom Heading", getPose().getRotation().getDegrees());
+     
+         // Robot velocities
+         ChassisSpeeds fieldVel = getFieldVelocity();
+         SmartDashboard.putNumber("FieldVel X", fieldVel.vxMetersPerSecond);
+         SmartDashboard.putNumber("FieldVel Y", fieldVel.vyMetersPerSecond);
+         SmartDashboard.putNumber("FieldOmega", fieldVel.omegaRadiansPerSecond);
+     
+         ChassisSpeeds robotVel = getRobotVelocity();
+         double speed = Math.hypot(robotVel.vxMetersPerSecond, robotVel.vyMetersPerSecond);
+         SmartDashboard.putNumber("Robot Speed (m/s)", speed);
+     
+          
+     
+     
+      
+        
+     
+         
+     
+       }
+     
+       
+       @Override
   public void simulationPeriodic()
   {
   }
@@ -256,12 +288,12 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
       AutoBuilder.configure(
           swerveDrive::getPose,
           // Robot pose supplier
-          swerveDrive::resetOdometry,
+          (pose) -> swerveDrive.resetOdometry(pose),
           // Method to reset odometry (will be called if your auto has a starting pose)
           () -> swerveDrive.getRobotVelocity(),
           // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
           (speedsRobotRelative, moduleFeedForwards) -> {
-            if (enableFeedforward)
+           /*  if (enableFeedforward)
             {
               swerveDrive.drive(
                   speedsRobotRelative,
@@ -269,18 +301,18 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
                   moduleFeedForwards.linearForces()
                                );
             } else
-            {
+            {*/
               swerveDrive.setChassisSpeeds(speedsRobotRelative);
-            }
+            
           },
 
           //Pathplannerpid
           // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
           new PPHolonomicDriveController(
               // PPHolonomicController is the built in path following controller for holonomic drive trains
-              new PIDConstants(1.0, 0.0, 0.0),
+              new PIDConstants(5.0, 0.0, 0.0),
               // Translation PID constants
-              new PIDConstants(1.0, 0.0, 0.0)
+              new PIDConstants(5.0, 0.0, 0.0)
               // Rotation PID constants
           ),
           config,
@@ -309,7 +341,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
 
     //Preload PathPlanner Path finding
     // IF USING CUSTOM PATHFINDER ADD BEFORE THIS LINE
-    PathfindingCommand.warmupCommand().schedule();
+    FollowPathCommand.warmupCommand().schedule();
   }
 
   /**
@@ -342,21 +374,14 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
    * @param pathName PathPlanner path name.
    * @return {@link AutoBuilder#followPath(PathPlannerPath)} path command.
    */
-  public Command getAutonomousCommand(String pathName)
-  {
-
-    
-
-    // Create a path following command using AutoBuilder. This will also trigger event markers.
-    return new PathPlannerAuto(pathName);
-  }
-
-  
+public Command getAutonomousCommand(String pathName) {
+  return new PathPlannerAuto(pathName);
+}
 
 
   /**
    * Use PathPlanner Path finding to go to a point on the field.
-   *
+   
    * @param pose Target {@link Pose2d} to go to.
    * @return PathFinding command
    */
@@ -627,10 +652,20 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
    *
    * @return The robot's pose
    */
-  public Pose2d getPose()
-  {
+ public Pose2d getPose()
+{
     return swerveDrive.getPose();
-  }
+}
+
+public double getXPosition()
+{
+    return getPose().getX();
+}
+
+public double getYPosition()
+{
+    return getPose().getY();
+}
 
   /**
    * Set chassis speeds with closed-loop velocity control.
@@ -658,6 +693,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
   public void zeroGyro()
   {
     swerveDrive.zeroGyro();
+    gyro.zeroYaw();
     System.out.println("ZeroGyro pressed");
   }
 
@@ -854,7 +890,7 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
 
   //Limelight
   public double getVisionAngle(){
-    return v_limeLightX.getDouble(0.0);
+     return LimelightHelpers.getTX("limelight-shooter");
   }
   public boolean isValidVisionTarget(){
     return (v_limeLightValidTarget.getDouble(0.0) != 0); 
@@ -862,6 +898,12 @@ SmartDashboard.putNumber("Gyro Heading", getHeading().getDegrees());
   public void setVisionTargetID(int id){
     v_limeLightTargetID.setInteger(id);
   }
+
+
+public void stop() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'stop'");
+}
 
   
 

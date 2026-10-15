@@ -34,7 +34,7 @@ public final class Configs {
 
             CLIMB_CONFIG.inverted(true).idleMode(IdleMode.kBrake).smartCurrentLimit(40).voltageCompensation(12);
 
-             AGITATOR_CONFIG.inverted(true).idleMode(IdleMode.kCoast).smartCurrentLimit(40).voltageCompensation(12);
+             AGITATOR_CONFIG.inverted(false).idleMode(IdleMode.kCoast).smartCurrentLimit(40).voltageCompensation(12);
 
               AGITATOR2_CONFIG.inverted(true).idleMode(IdleMode.kCoast).smartCurrentLimit(40).voltageCompensation(12);
 

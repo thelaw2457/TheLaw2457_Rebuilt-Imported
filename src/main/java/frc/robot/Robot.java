@@ -81,6 +81,7 @@ public class Robot extends TimedRobot
     if (llMeasurement != null && llMeasurement.tagCount > 0 && Math.abs(omegaRps) < 2.0); {
       m_robotContainer.drivebase.resetOdometry(llMeasurement.pose);
     }
+    // System.out.println(RobotContainer.autoChooser.getSelected().getName());
 
   }
 
@@ -113,7 +114,8 @@ public class Robot extends TimedRobot
   public void autonomousInit()
   {
     m_robotContainer.setMotorBrake(true);
-    m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+    //m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+    m_robotContainer.drivebase.zeroGyro();
 
     // schedule the autonomous command (example)
     if (m_autonomousCommand != null)

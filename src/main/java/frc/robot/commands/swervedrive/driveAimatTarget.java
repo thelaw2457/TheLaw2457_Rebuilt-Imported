@@ -24,7 +24,7 @@ public class driveAimatTarget extends Command {
     this.translationX = translationX;
     this.translationY = translationY;
     lastGoodHeading = 0;
-    aimPID = new PIDController(0.025, 0.0, 0.004);
+    aimPID = new PIDController(0.8, 0.0, 0.0);
     aimPID.setTolerance(0.5); // degrees
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(s_SwerveSubsystem);
@@ -73,7 +73,7 @@ public class driveAimatTarget extends Command {
         if (Math.abs(visionError) < 0.5) {
             omega = 0;
         } else {
-            omega = MathUtil.clamp(
+            omega = -MathUtil.clamp(
                 aimPID.calculate(visionError, 0),
                 -0.6,
                 0.6

@@ -5,7 +5,6 @@
 package frc.robot.commands;
 
 import com.revrobotics.spark.SparkBase.ControlType;
-
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.wpilibj2.command.Command;

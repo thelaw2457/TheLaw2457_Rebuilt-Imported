@@ -229,6 +229,20 @@ public class RobotContainer
             m_pivot,
             Constants.PivotConstants.PIVOT_INTAKE_POS).withTimeout(1));
 
+             NamedCommands.registerCommand(
+        "Intake pivot up",
+        new PivotPos(
+            m_pivot,
+            Constants.PivotConstants.PIVOT_STOW_POS).withTimeout(1));
+
+  NamedCommands.registerCommand(
+    "intake 1710",
+    new IntakeSlurp(
+        m_intake,
+        Constants.IntakeConstants.INTAKE_SLURP
+    ).withTimeout(3.0)
+);
+
 
     NamedCommands.registerCommand(
     "Intake slurp for fuel",
@@ -241,7 +255,7 @@ public class RobotContainer
     "shoot trench",
     new ShooterSpit(
         m_shooter,
-        Constants.ShooterConstants.SHOOTSPIT_TRENCH
+        Constants.ShooterConstants.SHOOTSPIT_HUB
     ).withTimeout(5.0)
 );
 
@@ -249,29 +263,45 @@ public class RobotContainer
     "shoot2 trench",
     new ShooterSpit2(
         m_shooter2,
-        Constants.Shooter2Constants.SHOOTSPIT_TRENCH
+        Constants.Shooter2Constants.SHOOTSPIT_HUB
     ).withTimeout(5.0)
+);
+
+ NamedCommands.registerCommand(
+    "shoot tower",
+    new ShooterSpit(
+        m_shooter,
+        Constants.ShooterConstants.SHOOTSPIT_HUB
+    ).withTimeout(10.0)
+);
+
+  NamedCommands.registerCommand(
+    "shoot2 tower",
+    new ShooterSpit2(
+        m_shooter2,
+        Constants.Shooter2Constants.SHOOTSPIT_HUB
+    ).withTimeout(10.0)
 );
   NamedCommands.registerCommand(
     "Kicker kick",
     new KickerKick(
         m_kicker,
         Constants.KickerConstants.KICKERKICK
-    ).withTimeout(4.0)
+    ).withTimeout(9.0)
 );
  NamedCommands.registerCommand(
     "Kicker kick",
     new KickerKick(
         m_kicker,
         Constants.KickerConstants.KICKERKICK
-    ).withTimeout(4.0)
+    ).withTimeout(9.0)
 );
  NamedCommands.registerCommand(
     "Agitator",
     new AgitatorSpin(
         m_agitator,
         Constants.AgitatorConstants.AGITATOR_SPIN
-    ).withTimeout(4.0)
+    ).withTimeout(9.0)
 );
 
 

@@ -7,13 +7,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Test of lobby"
+            "pathName": "Test Path 1"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Test Path 2"
           }
         }
       ]
     }
   },
   "resetOdom": true,
-  "folder": "Lobster",
+  "folder": null,
   "choreoAuto": false
 }

@@ -5,21 +5,77 @@
     "data": {
       "commands": [
         {
+          "type": "named",
+          "data": {
+            "name": "Intake pivot"
+          }
+        },
+        {
           "type": "path",
           "data": {
             "pathName": "buddy 1"
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "buddy 2"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "buddy 2"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake slurp for fuel"
+                }
+              }
+            ]
           }
         },
         {
           "type": "path",
           "data": {
             "pathName": "buddy 3"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "shoot tower"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "shoot2 tower"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 1.0
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Kicker kick"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Agitator"
+                }
+              }
+            ]
           }
         }
       ]

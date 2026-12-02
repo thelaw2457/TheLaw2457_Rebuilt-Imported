@@ -1,0 +1,118 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "1"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake pivot"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake slurp for fuel"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "2"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake pivot up"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "3"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "rotate"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "shoot trench"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "shoot2 trench"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 1.0
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake slurp for fuel"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake pivot"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Agitator"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Kicker kick"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

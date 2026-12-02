@@ -5,9 +5,15 @@
     "data": {
       "commands": [
         {
+          "type": "named",
+          "data": {
+            "name": "Intake pivot"
+          }
+        },
+        {
           "type": "path",
           "data": {
-            "pathName": ".5"
+            "pathName": "1710"
           }
         },
         {
@@ -17,19 +23,31 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Intake pivot"
-                }
-              },
-              {
-                "type": "wait",
-                "data": {
-                  "waitTime": 1.0
+                  "name": "shoot tower"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "Intake slurp for fuel"
+                  "name": "shoot2 tower"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 2.0
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Kicker kick"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Agitator"
                 }
               }
             ]

@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.6583452211126959,
-        "y": 6.209614457831325
+        "x": 1.545504151838672,
+        "y": 3.6853262158956106
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.9081992053735537,
-        "y": 6.218157674378682
+        "x": 2.545504151838672,
+        "y": 3.6853262158956106
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.6583452211126959,
-        "y": 6.209614457831325
+        "x": 2.6321826809015425,
+        "y": 3.6853262158956106
       },
       "prevControl": {
-        "x": 1.3778196315216058,
-        "y": 6.200021586521996
+        "x": 1.6321826809015425,
+        "y": 3.6853262158956106
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 5.0,
+    "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -48,7 +48,7 @@
   "folder": null,
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -0.884
+    "rotation": 0.0
   },
-  "useDefaultConstraints": false
+  "useDefaultConstraints": true
 }

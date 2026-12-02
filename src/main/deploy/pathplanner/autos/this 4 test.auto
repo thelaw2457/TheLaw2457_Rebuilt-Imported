@@ -7,7 +7,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "POS - 4 Against Hub"
+            "pathName": ".5"
           }
         },
         {
@@ -17,22 +17,22 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Shooter Start"
+                  "name": "Intake pivot"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 1.0
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "Hub Start"
+                  "name": "Intake slurp for fuel"
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "Kicker Start"
           }
         }
       ]

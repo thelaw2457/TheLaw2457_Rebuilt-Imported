@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.4772039942938655,
-        "y": 3.7180028530670475
+        "x": 1.534744958481614,
+        "y": 3.7929181494661917
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.5311591856301874,
-        "y": 3.71018736459289
+        "x": 1.8862818646479378,
+        "y": 3.7896741533096856
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.201768901569186,
-        "y": 3.7180028530670475
+        "x": 3.2454567022538554,
+        "y": 3.7929181494661917
       },
       "prevControl": {
-        "x": 1.2863950524617094,
-        "y": 3.7079029986219694
+        "x": 1.874397406257101,
+        "y": 3.794800125567298
       },
       "nextControl": null,
       "isLocked": false,
@@ -31,20 +31,7 @@
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "Shooter Start",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": null,
-      "command": null
-    },
-    {
-      "name": "Kicker Start",
-      "waypointRelativePos": 1.0,
-      "endWaypointRelativePos": null,
-      "command": null
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 5.0,
     "maxAcceleration": 5.0,
@@ -58,7 +45,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Lobster",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

@@ -29,7 +29,7 @@ public class ShooterSubsystem2 extends SubsystemBase {
   public ShooterSubsystem2() {
 
     //m_shooterWheel.configure(Configs.SparkConfigs.SHOOTER_WHEEL_CONFIG, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-     m_shooterWheel2.configure(Configs.SparkConfigs.SHOOTER_WHEEL_CONFIG, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+     m_shooterWheel2.configure(Configs.SparkConfigs.SHOOTER_WHEEL2_CONFIG, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
   }
 

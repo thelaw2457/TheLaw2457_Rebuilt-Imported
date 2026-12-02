@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5473894436519258,
-        "y": 4.028530670470756
+        "x": 0.5953846153846167,
+        "y": 5.011769230769231
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.902227810224775,
-        "y": 4.029341412352211
+        "x": 1.7465769230769244,
+        "y": 5.697833333333334
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.8616405135520675,
-        "y": 4.028530670470756
+        "x": 1.8628589743589758,
+        "y": 3.744294871794872
       },
       "prevControl": {
-        "x": 2.6048054140440287,
-        "y": 4.027541203647463
+        "x": 2.0372820512820526,
+        "y": 5.197820512820512
       },
       "nextControl": null,
       "isLocked": false,
@@ -31,26 +31,7 @@
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "Shooter Start",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": null,
-      "command": null
-    },
-    {
-      "name": "Hub Start",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": null,
-      "command": null
-    },
-    {
-      "name": "Kicker Start",
-      "waypointRelativePos": 1.0,
-      "endWaypointRelativePos": null,
-      "command": null
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 5.0,
     "maxAcceleration": 5.0,

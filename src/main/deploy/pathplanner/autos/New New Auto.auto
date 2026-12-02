@@ -7,13 +7,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "POS 3 - Hub Shot Pos"
+            "pathName": "Test of lobby"
           }
         }
       ]
     }
   },
   "resetOdom": true,
-  "folder": null,
+  "folder": "Lobster",
   "choreoAuto": false
 }

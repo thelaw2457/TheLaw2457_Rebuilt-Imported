@@ -5,34 +5,15 @@
     "data": {
       "commands": [
         {
-          "type": "path",
+          "type": "named",
           "data": {
-            "pathName": "Stay Put Path"
+            "name": "Intake pivot"
           }
         },
         {
-          "type": "race",
+          "type": "path",
           "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "Bottom Bump"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "Top Bump"
-                }
-              },
-              {
-                "type": "wait",
-                "data": {
-                  "waitTime": 1.0
-                }
-              }
-            ]
+            "pathName": "1"
           }
         },
         {
@@ -42,31 +23,62 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Intake Bump"
+                  "name": "Intake slurp for fuel"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "2"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "return 1"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "return 2"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "shoot trench"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "Bottom Bump"
+                  "name": "shoot2 trench"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 1.0
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "Top Bump"
+                  "name": "Agitator"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "Kicker Start"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "Alligate"
+                  "name": "Kicker kick"
                 }
               }
             ]

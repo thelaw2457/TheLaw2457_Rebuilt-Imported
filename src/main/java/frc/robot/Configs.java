@@ -16,6 +16,7 @@ public final class Configs {
     public static final class SparkConfigs {
 
         public static final SparkMaxConfig SHOOTER_WHEEL_CONFIG = new SparkMaxConfig();
+        public static final SparkMaxConfig SHOOTER_WHEEL2_CONFIG = new SparkMaxConfig();
         //public static final EncoderConfig SHOOTER_ENCODER_CONFIG = new EncoderConfig();
          public static final SparkMaxConfig INTAKE_CONFIG = new SparkMaxConfig();
          public static final SparkMaxConfig INTAKEPIVOT_CONFIG = new SparkMaxConfig();
@@ -26,7 +27,7 @@ public final class Configs {
 
         static {
 
-            SHOOTER_WHEEL_CONFIG.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(0.0002, 0.0, 0.0).velocityFF(0.00017).outputRange(-1, 1);
+            SHOOTER_WHEEL_CONFIG.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder).pid(0.0002, 0.0, 0.0).velocityFF(0.17).outputRange(-1, 1);
 
             SHOOTER_WHEEL_CONFIG.encoder.positionConversionFactor(1.0).velocityConversionFactor(1.0);
 
@@ -41,6 +42,7 @@ public final class Configs {
             INTAKEPIVOT_CONFIG.inverted(true).idleMode(IdleMode.kBrake).smartCurrentLimit(40).voltageCompensation(12);
 
             KICKER_CONFIG.inverted(false).idleMode(IdleMode.kCoast).smartCurrentLimit(40).voltageCompensation(12);
+             SHOOTER_WHEEL2_CONFIG.inverted(true).idleMode(IdleMode.kCoast).smartCurrentLimit(40).voltageCompensation(12);
 
         }
 
